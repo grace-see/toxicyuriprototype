@@ -3,7 +3,14 @@ label midpoint:
     c "this one is the serving minigame :D"
     jump minigame2
 
+init python:
+    order_map = [1, 3]
+
+    def match_customer(customer, drink):
+        return order_map[customer - 1] == drink
+
 default drink_selected = 0 # 0 means no drink selected
+default current_customer = 0
 
 label minigame2:
     call screen serving_customers
@@ -15,6 +22,20 @@ screen serving_customers:
         idle "images/arrow.png"
         hover "images/arrow_hover.png"
         action Show("serving_drinks")
+    
+    imagebutton:
+        xpos 0.2
+        ypos 0.6
+        idle "images/customer.png"
+        hover "images/customer_hover.png"
+        action [SetVariable("current_customer", 1), If(drink_selected == 0, Jump("customer1_dialogue"), Jump("customer_evaluation"))]
+    
+    imagebutton:
+        xpos 0.4
+        ypos 0.6
+        idle "images/customer.png"
+        hover "images/customer_hover.png"
+        action [SetVariable("current_customer", 2), If(drink_selected == 0, Jump("customer2_dialogue"), Jump("customer_evaluation"))]
 
 screen serving_drinks:
     imagebutton:
@@ -64,6 +85,21 @@ screen serving_drinks:
         selected_hover "images/square_hover.png"
         selected drink_selected == 5
         action SetVariable("drink_selected", 0 if drink_selected == 5 else 5)
+
+label customer1_dialogue:
+    "bro i want drink 1 gimme"
+    call screen serving_customers
+
+label customer2_dialogue:
+    "hi im customer 2 and i want drink 3 yayayyaya"
+    call screen serving_customers
+
+label customer_evaluation:
+    if match_customer(current_customer, drink_selected):
+        "GOOD JOB!!!!!"
+    else:
+        "THIS IS NOT WHAT I ORDERED BRO....... IM GONNNA FIND YOU"
+    call screen serving_customers
 
 label end:
     c "ok we're done now :3"

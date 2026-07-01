@@ -8,5 +8,6 @@ label start:
 
     c "Game prototypes(!!) woah holy shit"
     c "Start minigame 1 (bartender minigame)"
-    
+
+    jump minigame2
     jump minigame1
