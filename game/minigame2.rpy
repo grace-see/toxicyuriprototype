@@ -43,7 +43,7 @@ screen serving_customers:
         idle "images/customer.png"
         hover "images/customer_hover.png"
         tooltip "ayo i think i want drink 1"
-        action [SetVariable("current_customer", 1), If(drink_selected == 0, Jump("customer1_dialogue"), Jump("customer_evaluation"))]
+        action [SetVariable("current_customer", 1), Jump("customer_evaluation")]
     
     imagebutton:
         xpos 0.4
