@@ -81,12 +81,15 @@ default correct_drink = ""
 default selected_drink = ""
 
 label minigame_instructions:
+    scene black with slow_dissolve
+    pause 0.5
+    play music "music/part 3.mp3" fadein 1.5
     window show
-    instr "{size=+20}Make drinks for the servers!"
+    instr "{size=+15}Make drinks for the servers!"
 
-    instr "{size=+15}Click on the bottles to select the ingredients to make the drinks."
+    instr "{size=+10}Click on the bottles to select the ingredients to make the drinks."
 
-    instr "{size=+15}When you're done selecting ingredients, click the \"Serve\" button to complete the drink."
+    instr "{size=+10}When you're done selecting ingredients, click the \"Serve\" button to complete the drink."
     window hide
 
     scene recipes
@@ -117,7 +120,7 @@ label minigame1:
         scene bg bar_minigame down
         call screen bartender_minigame
     else:
-        return # TODO: continue to the next scene here!!!
+        jump bar2 #continue to the next scene here!!!
 
 screen bartender_minigame:
     $ any_selected = any([vodka_selected, gin_selected, whiskey_selected, tequila_selected, rum_selected, lime_selected, orange_selected, grenadine_selected, cranberry_selected, sodawater_selected, cola_selected, lemon_selected])

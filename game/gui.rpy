@@ -84,7 +84,7 @@ define gui.label_text_size = 40
 define gui.notify_text_size = 24
 
 ## The size of the game's title.
-define gui.title_text_size = 100
+define gui.title_text_size = 80
 
 
 ## Main and Game Menus #########################################################
@@ -367,7 +367,7 @@ define gui.history_text_xalign = 0.0
 ## The NVL-mode screen displays the dialogue spoken by NVL-mode characters.
 
 ## The borders of the background of the NVL-mode background window.
-define gui.nvl_borders = Borders(0, 15, 0, 30)
+define gui.nvl_borders = Borders(0, 35, 0, 30)
 
 ## The maximum number of NVL-mode entries Ren'Py will display. When more entries
 ## than this are to be show, the oldest entry will be removed.
@@ -389,7 +389,7 @@ define gui.nvl_name_width = 225
 define gui.nvl_name_xalign = 1.0
 
 ## The position, width, and alignment of the dialogue text.
-define gui.nvl_text_xpos = 675
+define gui.nvl_text_xpos = 550
 define gui.nvl_text_ypos = 12
 define gui.nvl_text_width = 885
 define gui.nvl_text_xalign = 0.0
@@ -434,7 +434,7 @@ init python:
     def small():
 
         ## Font sizes.
-        gui.text_size = 45
+        gui.text_size = 26
         gui.name_text_size = 54
         gui.notify_text_size = 38
         gui.interface_text_size = 45
